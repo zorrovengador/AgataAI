@@ -1,0 +1,42 @@
+
+{
+  "products": [
+    {
+      "name": "AgataAI Premium Mensual",
+      "description": "Acceso completo a todas las funciones premium de AgataAI con facturación mensual",
+      "features": [
+        "Análisis de estilo ilimitado",
+        "Recomendaciones personalizadas",
+        "Soporte por chat",
+        "Actualizaciones mensuales"
+      ],
+      "price": {
+        "amount": 999,
+        "currency": "usd",
+        "interval": "month"
+      }
+    },
+    {
+      "name": "AgataAI Premium Anual",
+      "description": "Acceso completo a todas las funciones premium de AgataAI con facturación anual (ahorra 2 meses)",
+      "features": [
+        "Todo del plan mensual",
+        "Ahorra 2 meses gratis",
+        "Consultas con estilistas",
+        "Acceso prioritario a nuevas funciones",
+        "Análisis de tendencias exclusivo"
+      ],
+      "price": {
+        "amount": 9999,
+        "currency": "usd",
+        "interval": "year"
+      }
+    }
+  ],
+  "setup_instructions": {
+    "step1": "Crear productos en Stripe Dashboard",
+    "step2": "Configurar precios recurrentes",
+    "step3": "Copiar Price IDs a variables de entorno",
+    "step4": "Configurar webhook endpoints"
+  }
+}
