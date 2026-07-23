@@ -27,3 +27,11 @@ Requisitos: `ffmpeg`, `ffprobe`.
 7. Agencia de Uno
 8. Escudo corporativo
 9. Cierre — reclama tu valor
+
+## TikTok vertical (30s)
+
+- `output/reinvention_tiktok_30s.mp4` — 1080×1920, 30s, subtítulos + música de fondo
+- Stickman estilo “happy stickman” (cabeza blanca, sonrisa, mechones, pies ovalados)
+- Regenerar: `python3 generate_tiktok.py`
+
+Música de fondo: Pixabay (uso libre). Narración: edge-tts (es-ES-AlvaroNeural).
