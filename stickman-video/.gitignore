@@ -1,0 +1,10 @@
+frames/
+frames_tiktok/
+output/*.mp3
+output/*_silent.mp4
+output/tiktok_voice_test.mp3
+__pycache__/
+*.pyc
+.DS_Store
+assets/bg_music.mp3
+assets/bg3.mp3
