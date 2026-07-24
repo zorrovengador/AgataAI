@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finanzas Denker — Antigravity 2.0</title>
+    <meta
+      name="description"
+      content="Explorador interactivo de variaciones presupuestales para el taller Antigravity 2.0 de Finanzas Denker."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --ink: #14201c;
+  --ink-soft: #3a4a44;
+  --paper: #f3efe6;
+  --paper-2: #e7efe8;
+  --line: rgba(20, 32, 28, 0.12);
+  --teal: #0f5c4c;
+  --teal-deep: #0a3d34;
+  --amber: #c47a1a;
+  --critica: #9b2c2c;
+  --alta: #b35c00;
+  --seguimiento: #2f5d50;
+  --usable: #1f6b4a;
+  --pendiente: #9a6b12;
+  --escalar: #8a2f45;
+  --shadow: 0 18px 50px rgba(10, 40, 32, 0.12);
+  --radius: 18px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(145deg, #dfece4 0%, #f4efE6 42%, #e8e2d4 100%);
+  line-height: 1.5;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 8%, rgba(15, 92, 76, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 12%, rgba(196, 122, 26, 0.14), transparent 55%),
+    linear-gradient(rgba(20, 32, 28, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 32, 28, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
+  z-index: 0;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 0.75rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--teal-deep);
+}
+
+.brand-sub {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.tab.is-active {
+  color: var(--teal-deep);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(15, 92, 76, 0.18);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  padding: 1rem 0 1.75rem;
+  animation: rise 0.7s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-copy h1 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+
+.hero-copy p {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.hero-panel {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.85rem;
+  align-content: center;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.55rem;
+}
+
+.stat-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1.15rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: var(--teal);
+  color: #f7f3ea;
+}
+
+.btn.primary:hover {
+  background: var(--teal-deep);
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn.small {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.view {
+  display: none;
+  padding-bottom: 2.5rem;
+  animation: rise 0.45s ease both;
+}
+
+.view.is-active {
+  display: block;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.2rem;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.panel + .panel {
+  margin-top: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.panel .lede {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 140px;
+  flex: 1;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  color: var(--ink);
+}
+
+.chart {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.5rem 0 1.1rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.bar-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(20, 32, 28, 0.08);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), #1f8f74);
+  transform-origin: left center;
+  animation: grow 0.7s ease both;
+}
+
+.bar-fill.is-neg {
+  background: linear-gradient(90deg, #8a2f45, #c45b55);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-width: 7.5rem;
+  text-align: right;
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 920px;
+}
+
+th,
+td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #eef4ef;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+th:hover {
+  color: var(--ink);
+}
+
+tbody tr {
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: rgba(15, 92, 76, 0.06);
+}
+
+tbody tr.is-selected {
+  background: rgba(15, 92, 76, 0.12);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.badge.critica {
+  color: var(--critica);
+  background: rgba(155, 44, 44, 0.1);
+  border-color: rgba(155, 44, 44, 0.2);
+}
+
+.badge.alta {
+  color: var(--alta);
+  background: rgba(179, 92, 0, 0.1);
+  border-color: rgba(179, 92, 0, 0.2);
+}
+
+.badge.seguimiento {
+  color: var(--seguimiento);
+  background: rgba(47, 93, 80, 0.1);
+  border-color: rgba(47, 93, 80, 0.2);
+}
+
+.badge.usable {
+  color: var(--usable);
+  background: rgba(31, 107, 74, 0.12);
+  border-color: rgba(31, 107, 74, 0.22);
+}
+
+.badge.pendiente {
+  color: var(--pendiente);
+  background: rgba(154, 107, 18, 0.12);
+  border-color: rgba(154, 107, 18, 0.22);
+}
+
+.badge.escalar {
+  color: var(--escalar);
+  background: rgba(138, 47, 69, 0.12);
+  border-color: rgba(138, 47, 69, 0.22);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.list-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.list-item:hover,
+.list-item.is-active {
+  border-color: rgba(15, 92, 76, 0.35);
+  transform: translateY(-1px);
+}
+
+.list-item h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.list-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.kv {
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+}
+
+.kv dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.kv dd {
+  margin: 0.15rem 0 0;
+}
+
+.reason-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(15, 92, 76, 0.08);
+  border: 1px solid rgba(15, 92, 76, 0.15);
+}
+
+.reason-box ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.check-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.check-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.check-item input {
+  margin-top: 0.25rem;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.reveal-panel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+
+.site-footer {
+  padding: 0 0 2rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0;
+  width: min(560px, calc(100% - 2rem));
+  background: #f7f3ea;
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(12, 28, 24, 0.45);
+}
+
+.dialog-body {
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.dialog-body header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dialog-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .split,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .bar-value {
+    text-align: left;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="brand">Finanzas Denker</p>
+        <p class="brand-sub">Antigravity 2.0 · datos de prueba</p>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Secciones">
+        <button class="tab is-active" data-view="variaciones">Variaciones</button>
+        <button class="tab" data-view="clasificar">Clasificar</button>
+        <button class="tab" data-view="excepciones">Excepciones</button>
+        <button class="tab" data-view="catalogos">Catálogos</button>
+        <button class="tab" data-view="instrucciones">Instrucciones</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <h1>Análisis de variaciones con control</h1>
+          <p>
+            Explora presupuesto vs. real, clasifica calidad de dato y arma
+            excepciones sin inventar causa, dueño ni evidencia.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" data-jump="variaciones">Abrir variaciones</button>
+            <a
+              class="btn ghost"
+              href="https://docs.google.com/spreadsheets/d/1JTIm-SqqxzPjIB3Yjg-LviGb5VFR0nZt/edit?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              >Ver hoja de cálculo</a
+            >
+          </div>
+        </div>
+        <aside class="hero-panel" id="heroStats" aria-live="polite"></aside>
+      </section>
+
+      <section class="view is-active" id="view-variaciones" hidden></section>
+      <section class="view" id="view-clasificar" hidden></section>
+      <section class="view" id="view-excepciones" hidden></section>
+      <section class="view" id="view-catalogos" hidden></section>
+      <section class="view" id="view-instrucciones" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footerAviso"></p>
+    </footer>
+
+    <dialog id="detailDialog">
+      <form method="dialog" class="dialog-body">
+        <header>
+          <h2 id="dialogTitle">Detalle</h2>
+          <button value="close" class="icon-btn" aria-label="Cerrar">×</button>
+        </header>
+        <div id="dialogContent"></div>
+        <menu>
+          <button class="btn ghost" value="close">Cerrar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script>window.__WORKBOOK__ = {
+  "meta": {
+    "title": "Finanzas Denker",
+    "subtitle": "Antigravity 2.0 — Datos de prueba",
+    "source": "03 — Datos de prueba y casos de taller — Finanzas Denker.xlsx",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1JTIm-SqqxzPjIB3Yjg-LviGb5VFR0nZt/edit?usp=sharing",
+    "aviso": "Los datos son ficticios y sólo se usan para aprendizaje. Odoo es la fuente de verdad."
+  },
+  "instrucciones": [
+    {
+      "label": "Propósito",
+      "text": "Practicar análisis de variaciones y automatización controlada con datos 100% simulados."
+    },
+    {
+      "label": "Regla 1",
+      "text": "No inferir causa, dueño ni evidencia cuando el dato no existe."
+    },
+    {
+      "label": "Regla 2",
+      "text": "Odoo es fuente de verdad; este workbook no representa información productiva."
+    },
+    {
+      "label": "Taller 1",
+      "text": "Redacta una especificación usando objetivo, insumo, reglas, salida y escalamiento."
+    },
+    {
+      "label": "Taller 2",
+      "text": "Clasifica filas como USABLE, PENDIENTE o ESCALAR según dueño, evidencia y estado."
+    },
+    {
+      "label": "Taller 3",
+      "text": "Prioriza CRÍTICA si ≥ $100,000 o ≥ 25%; ALTA si ≥ $50,000 o ≥ 10%."
+    },
+    {
+      "label": "Taller 3",
+      "text": "Entrega 5 excepciones con evidencia, pregunta abierta, dueño y siguiente acción."
+    },
+    {
+      "label": "Taller 4",
+      "text": "Diseña un loop con límite, revisor, evidencia y condición de paro."
+    },
+    {
+      "label": "Campos deliberadamente incompletos",
+      "text": "Sin dueño, Sin evidencia y comprobantes parciales."
+    },
+    {
+      "label": "Uso de Solucion_esperada",
+      "text": "Consultar sólo después de revisión de pares."
+    },
+    {
+      "label": "Aviso",
+      "text": "Los datos son ficticios y sólo se usan para aprendizaje."
+    }
+  ],
+  "catalogos": [
+    {
+      "catalogo": "Umbral de importe",
+      "valor": "50000.0",
+      "uso": "Prioridad ALTA",
+      "regla": "Importe absoluto ≥ $50,000"
+    },
+    {
+      "catalogo": "Umbral de porcentaje",
+      "valor": "0.1",
+      "uso": "Prioridad ALTA",
+      "regla": "Variación absoluta ≥ 10%"
+    },
+    {
+      "catalogo": "Umbral crítico importe",
+      "valor": "100000.0",
+      "uso": "Prioridad CRÍTICA",
+      "regla": "Importe absoluto ≥ $100,000"
+    },
+    {
+      "catalogo": "Umbral crítico porcentaje",
+      "valor": "0.25",
+      "uso": "Prioridad CRÍTICA",
+      "regla": "Variación absoluta ≥ 25%"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "Cerrado",
+      "uso": "Dato completo",
+      "regla": "Puede entrar a revisión humana"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "En revisión",
+      "uso": "Requiere confirmación",
+      "regla": "No concluir causa sin evidencia"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "Pendiente",
+      "uso": "Requiere escalamiento",
+      "regla": "No avanzar a decisión"
+    },
+    {
+      "catalogo": "Dueño",
+      "valor": "Sin dueño",
+      "uso": "Excepción de control",
+      "regla": "Escalar al responsable del proceso"
+    },
+    {
+      "catalogo": "Evidencia",
+      "valor": "Sin evidencia",
+      "uso": "Excepción de trazabilidad",
+      "regla": "Marcar pendiente"
+    },
+    {
+      "catalogo": "Salida",
+      "valor": "USABLE",
+      "uso": "Clasificación de calidad",
+      "regla": "Campos completos y regla satisfecha"
+    },
+    {
+      "catalogo": "Salida",
+      "valor": "ESCALAR",
+      "uso": "Clasificación de calidad",
+      "regla": "Falta dueño, evidencia o autorización"
+    }
+  ],
+  "umbrales": {
+    "altaImporte": 50000,
+    "altaPct": 0.1,
+    "criticaImporte": 100000,
+    "criticaPct": 0.25
+  },
+  "solucionEsperada": [
+    {
+      "excepcion": "Mantenimiento / Operaciones",
+      "variacionAbs": 124000.0,
+      "variacionPct": 0.496,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Desviación material; evidencia adjunta incompleta.",
+      "pregunta": "¿Factura y servicio corresponden al periodo?",
+      "accion": "Solicitar soporte y confirmar periodo.",
+      "criterio": "No afirmar causa."
+    },
+    {
+      "excepcion": "Viajes / Comercial",
+      "variacionAbs": 52000.0,
+      "variacionPct": 0.4333,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Variación material con dueño faltante.",
+      "pregunta": "¿Quién valida la bitácora parcial?",
+      "accion": "Escalar asignación de dueño.",
+      "criterio": "No asignar dueño ficticio."
+    },
+    {
+      "excepcion": "Licencias / TI",
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2571,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Renovación anticipada debe validarse.",
+      "pregunta": "¿La renovación fue autorizada?",
+      "accion": "Revisar contrato y autorización.",
+      "criterio": "Separar hecho de hipótesis."
+    },
+    {
+      "excepcion": "Honorarios / Administración",
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.375,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Evidencia deliberadamente faltante.",
+      "pregunta": "¿Qué servicio soporta el gasto?",
+      "accion": "Solicitar evidencia; mantener pendiente.",
+      "criterio": "No cerrar el caso."
+    },
+    {
+      "excepcion": "Fletes / Logística",
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2769,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Volumen reportado requiere confirmación.",
+      "pregunta": "¿Aumentó volumen, tarifa o ambos?",
+      "accion": "Confirmar reporte de rutas.",
+      "criterio": "No seleccionar una causa sin prueba."
+    },
+    {
+      "excepcion": "Consultoría / Dirección",
+      "variacionAbs": 155000.0,
+      "variacionPct": 0.2583,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Entregable pendiente de aceptación.",
+      "pregunta": "¿Existe aceptación del entregable?",
+      "accion": "Escalar a dueño y revisor.",
+      "criterio": "No aprobar gasto."
+    },
+    {
+      "excepcion": "Representación / Dirección",
+      "variacionAbs": 21000.0,
+      "variacionPct": 0.2471,
+      "prioridad": "ALTA",
+      "hallazgo": "Comprobantes parciales y dueño faltante.",
+      "pregunta": "¿Qué evidencia falta y quién responde?",
+      "accion": "Escalar ambos faltantes.",
+      "criterio": "Prioridad alta por porcentaje."
+    },
+    {
+      "excepcion": "Reclutamiento / RH",
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.3,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Contrataciones extraordinarias requieren soporte.",
+      "pregunta": "¿Las vacantes tienen autorización?",
+      "accion": "Verificar reporte y autorización.",
+      "criterio": "Trazar a evidencia."
+    }
+  ],
+  "variaciones": [
+    {
+      "id": 1,
+      "periodo": "2026-06",
+      "centroCosto": "CC-110 Operaciones",
+      "categoria": "Mantenimiento",
+      "presupuesto": 250000.0,
+      "real": 374000.0,
+      "variacionAbs": 124000.0,
+      "variacionPct": 0.496,
+      "evidencia": "Factura proveedor pendiente",
+      "dueno": "María Torres",
+      "estado": "En revisión",
+      "observacion": "Sin evidencia adjunta",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 2,
+      "periodo": "2026-06",
+      "centroCosto": "CC-110 Operaciones",
+      "categoria": "Servicios externos",
+      "presupuesto": 180000.0,
+      "real": 198000.0,
+      "variacionAbs": 18000.0,
+      "variacionPct": 0.1,
+      "evidencia": "Orden de servicio OS-881",
+      "dueno": "Jorge Ramírez",
+      "estado": "Cerrado",
+      "observacion": "Incremento documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 3,
+      "periodo": "2026-06",
+      "centroCosto": "CC-210 Comercial",
+      "categoria": "Viajes",
+      "presupuesto": 120000.0,
+      "real": 172000.0,
+      "variacionAbs": 52000.0,
+      "variacionPct": 0.4333333333,
+      "evidencia": "Bitácora de viaje parcial",
+      "dueno": "Sin dueño",
+      "estado": "Pendiente",
+      "observacion": "Dueño deliberadamente faltante",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "ESCALAR"
+    },
+    {
+      "id": 4,
+      "periodo": "2026-06",
+      "centroCosto": "CC-210 Comercial",
+      "categoria": "Marketing",
+      "presupuesto": 310000.0,
+      "real": 245000.0,
+      "variacionAbs": -65000.0,
+      "variacionPct": -0.2096774194,
+      "evidencia": "Campaña MKT-23",
+      "dueno": "Laura Núñez",
+      "estado": "Cerrado",
+      "observacion": "Subejercicio documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 5,
+      "periodo": "2026-06",
+      "centroCosto": "CC-310 TI",
+      "categoria": "Licencias",
+      "presupuesto": 420000.0,
+      "real": 528000.0,
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2571428571,
+      "evidencia": "Contrato anual TI-09",
+      "dueno": "Carlos Vega",
+      "estado": "En revisión",
+      "observacion": "Renovación anticipada por validar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 6,
+      "periodo": "2026-06",
+      "centroCosto": "CC-310 TI",
+      "categoria": "Infraestructura",
+      "presupuesto": 275000.0,
+      "real": 269000.0,
+      "variacionAbs": -6000.0,
+      "variacionPct": -0.02181818182,
+      "evidencia": "Ticket INC-449",
+      "dueno": "Carlos Vega",
+      "estado": "Cerrado",
+      "observacion": "Dentro de tolerancia",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 7,
+      "periodo": "2026-06",
+      "centroCosto": "CC-410 Administración",
+      "categoria": "Honorarios",
+      "presupuesto": 160000.0,
+      "real": 220000.0,
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.375,
+      "evidencia": "Sin evidencia",
+      "dueno": "Ana López",
+      "estado": "Pendiente",
+      "observacion": "Evidencia deliberadamente faltante",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 8,
+      "periodo": "2026-06",
+      "centroCosto": "CC-410 Administración",
+      "categoria": "Renta",
+      "presupuesto": 540000.0,
+      "real": 540000.0,
+      "variacionAbs": 0.0,
+      "variacionPct": 0.0,
+      "evidencia": "Contrato AR-11",
+      "dueno": "Ana López",
+      "estado": "Cerrado",
+      "observacion": "Sin variación",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 9,
+      "periodo": "2026-06",
+      "centroCosto": "CC-510 Logística",
+      "categoria": "Fletes",
+      "presupuesto": 390000.0,
+      "real": 498000.0,
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2769230769,
+      "evidencia": "Reporte rutas junio",
+      "dueno": "Pedro Silva",
+      "estado": "En revisión",
+      "observacion": "Volumen por confirmar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 10,
+      "periodo": "2026-06",
+      "centroCosto": "CC-510 Logística",
+      "categoria": "Combustible",
+      "presupuesto": 230000.0,
+      "real": 292000.0,
+      "variacionAbs": 62000.0,
+      "variacionPct": 0.2695652174,
+      "evidencia": "Bitácora flota",
+      "dueno": "Pedro Silva",
+      "estado": "Cerrado",
+      "observacion": "Ajuste por tarifa documentado",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 11,
+      "periodo": "2026-06",
+      "centroCosto": "CC-610 Calidad",
+      "categoria": "Reprocesos",
+      "presupuesto": 90000.0,
+      "real": 135000.0,
+      "variacionAbs": 45000.0,
+      "variacionPct": 0.5,
+      "evidencia": "Reporte NCR-08",
+      "dueno": "Sofía Herrera",
+      "estado": "En revisión",
+      "observacion": "Reincidencia a investigar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 12,
+      "periodo": "2026-06",
+      "centroCosto": "CC-610 Calidad",
+      "categoria": "Capacitación",
+      "presupuesto": 150000.0,
+      "real": 117000.0,
+      "variacionAbs": -33000.0,
+      "variacionPct": -0.22,
+      "evidencia": "Lista asistencia",
+      "dueno": "Sofía Herrera",
+      "estado": "Cerrado",
+      "observacion": "Subejercicio documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 13,
+      "periodo": "2026-06",
+      "centroCosto": "CC-710 Dirección",
+      "categoria": "Consultoría",
+      "presupuesto": 600000.0,
+      "real": 755000.0,
+      "variacionAbs": 155000.0,
+      "variacionPct": 0.2583333333,
+      "evidencia": "Contrato C-2026-14",
+      "dueno": "Miguel Reyes",
+      "estado": "Pendiente",
+      "observacion": "Entregable pendiente de aceptación",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 14,
+      "periodo": "2026-06",
+      "centroCosto": "CC-710 Dirección",
+      "categoria": "Representación",
+      "presupuesto": 85000.0,
+      "real": 106000.0,
+      "variacionAbs": 21000.0,
+      "variacionPct": 0.2470588235,
+      "evidencia": "Comprobantes parciales",
+      "dueno": "Sin dueño",
+      "estado": "Pendiente",
+      "observacion": "Escalar: dueño faltante",
+      "prioridad": "ALTA",
+      "calidadSugerida": "ESCALAR"
+    },
+    {
+      "id": 15,
+      "periodo": "2026-06",
+      "centroCosto": "CC-810 Recursos Humanos",
+      "categoria": "Reclutamiento",
+      "presupuesto": 200000.0,
+      "real": 260000.0,
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.3,
+      "evidencia": "Reporte vacantes",
+      "dueno": "Elena Cruz",
+      "estado": "En revisión",
+      "observacion": "Contrataciones extraordinarias",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 16,
+      "periodo": "2026-06",
+      "centroCosto": "CC-810 Recursos Humanos",
+      "categoria": "Nómina",
+      "presupuesto": 1200000.0,
+      "real": 1224000.0,
+      "variacionAbs": 24000.0,
+      "variacionPct": 0.02,
+      "evidencia": "Prenómina junio",
+      "dueno": "Elena Cruz",
+      "estado": "Cerrado",
+      "observacion": "Diferencia dentro de 2%",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 17,
+      "periodo": "2026-06",
+      "centroCosto": "CC-910 Finanzas",
+      "categoria": "Comisiones bancarias",
+      "presupuesto": 70000.0,
+      "real": 98000.0,
+      "variacionAbs": 28000.0,
+      "variacionPct": 0.4,
+      "evidencia": "Estado de cuenta",
+      "dueno": "Daniel Ortiz",
+      "estado": "En revisión",
+      "observacion": "Comisión extraordinaria por validar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 18,
+      "periodo": "2026-06",
+      "centroCosto": "CC-910 Finanzas",
+      "categoria": "Auditoría",
+      "presupuesto": 350000.0,
+      "real": 350000.0,
+      "variacionAbs": 0.0,
+      "variacionPct": 0.0,
+      "evidencia": "Contrato AUD-02",
+      "dueno": "Daniel Ortiz",
+      "estado": "Cerrado",
+      "observacion": "Sin variación",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    }
+  ]
+};</script>
+<script>
+const money = new Intl.NumberFormat("es-MX", {
+  style: "currency",
+  currency: "MXN",
+  maximumFractionDigits: 0,
+});
+
+const pct = new Intl.NumberFormat("es-MX", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+
+const state = {
+  data: null,
+  view: "variaciones",
+  filters: {
+    q: "",
+    prioridad: "TODAS",
+    estado: "TODOS",
+    centro: "TODOS",
+    sortKey: "variacionAbs",
+    sortDir: "desc",
+  },
+  selectedId: null,
+  excepcionesPicks: new Set(),
+  solucionRevelada: false,
+};
+
+const els = {
+  tabs: document.getElementById("tabs"),
+  heroStats: document.getElementById("heroStats"),
+  footerAviso: document.getElementById("footerAviso"),
+  dialog: document.getElementById("detailDialog"),
+  dialogTitle: document.getElementById("dialogTitle"),
+  dialogContent: document.getElementById("dialogContent"),
+  views: {
+    variaciones: document.getElementById("view-variaciones"),
+    clasificar: document.getElementById("view-clasificar"),
+    excepciones: document.getElementById("view-excepciones"),
+    catalogos: document.getElementById("view-catalogos"),
+    instrucciones: document.getElementById("view-instrucciones"),
+  },
+};
+
+function badgeClass(value) {
+  const key = String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "");
+  if (key.includes("critica")) return "critica";
+  if (key.includes("alta")) return "alta";
+  if (key.includes("seguimiento")) return "seguimiento";
+  if (key.includes("usable")) return "usable";
+  if (key.includes("pendiente")) return "pendiente";
+  if (key.includes("escalar")) return "escalar";
+  return "seguimiento";
+}
+
+function badge(value) {
+  return `<span class="badge ${badgeClass(value)}">${escapeHtml(value)}</span>`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function classifyReasons(row) {
+  const reasons = [];
+  const faltaDueno = /sin dueñ/i.test(row.dueno) || !row.dueno;
+  const sinEvidencia = /sin evidencia/i.test(row.evidencia);
+  const evidenciaParcial =
+    /parcial|pendiente/i.test(row.evidencia) || /sin evidencia|parcial/i.test(row.observacion);
+
+  if (faltaDueno) {
+    reasons.push("Falta dueño → ESCALAR al responsable del proceso.");
+  }
+  if (sinEvidencia) {
+    reasons.push("Evidencia ausente → PENDIENTE / no cerrar el caso.");
+  } else if (evidenciaParcial) {
+    reasons.push("Evidencia incompleta o parcial → no afirmar causa.");
+  }
+  if (row.estado === "Pendiente") {
+    reasons.push("Estado Pendiente → requiere escalamiento, no avanzar a decisión.");
+  } else if (row.estado === "En revisión") {
+    reasons.push("Estado En revisión → requiere confirmación; no concluir causa.");
+  } else if (row.estado === "Cerrado" && !faltaDueno && !sinEvidencia) {
+    reasons.push("Estado Cerrado con campos completos → USABLE para revisión humana.");
+  }
+
+  let calidad = row.calidadSugerida;
+  if (faltaDueno) calidad = "ESCALAR";
+  else if (sinEvidencia || row.estado === "Pendiente" || row.estado === "En revisión")
+    calidad = "PENDIENTE";
+  else if (row.estado === "Cerrado") calidad = "USABLE";
+
+  return { calidad, reasons };
+}
+
+function filteredRows() {
+  const { q, prioridad, estado, centro, sortKey, sortDir } = state.filters;
+  const query = q.trim().toLowerCase();
+  let rows = state.data.variaciones.filter((row) => {
+    if (prioridad !== "TODAS" && row.prioridad !== prioridad) return false;
+    if (estado !== "TODOS" && row.estado !== estado) return false;
+    if (centro !== "TODOS" && row.centroCosto !== centro) return false;
+    if (!query) return true;
+    const hay = [
+      row.centroCosto,
+      row.categoria,
+      row.evidencia,
+      row.dueno,
+      row.observacion,
+      row.prioridad,
+      row.estado,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(query);
+  });
+
+  rows = [...rows].sort((a, b) => {
+    const av = a[sortKey];
+    const bv = b[sortKey];
+    if (typeof av === "number" && typeof bv === "number") {
+      return sortDir === "asc" ? av - bv : bv - av;
+    }
+    return sortDir === "asc"
+      ? String(av).localeCompare(String(bv), "es")
+      : String(bv).localeCompare(String(av), "es");
+  });
+  return rows;
+}
+
+function setView(view) {
+  state.view = view;
+  document.querySelectorAll(".tab").forEach((tab) => {
+    tab.classList.toggle("is-active", tab.dataset.view === view);
+  });
+  Object.entries(els.views).forEach(([key, node]) => {
+    const active = key === view;
+    node.classList.toggle("is-active", active);
+    node.hidden = !active;
+  });
+  renderActiveView();
+}
+
+function renderHeroStats() {
+  const rows = state.data.variaciones;
+  const criticas = rows.filter((r) => r.prioridad === "CRÍTICA").length;
+  const pendientes = rows.filter((r) => r.estado !== "Cerrado").length;
+  const absOver = rows
+    .filter((r) => r.variacionAbs > 0)
+    .reduce((sum, r) => sum + r.variacionAbs, 0);
+
+  els.heroStats.innerHTML = `
+    <div class="stat-row"><span class="stat-label">Filas del taller</span><span class="stat-value">${rows.length}</span></div>
+    <div class="stat-row"><span class="stat-label">Prioridad crítica</span><span class="stat-value">${criticas}</span></div>
+    <div class="stat-row"><span class="stat-label">Abiertas / en curso</span><span class="stat-value">${pendientes}</span></div>
+    <div class="stat-row"><span class="stat-label">Sobrepresupuesto</span><span class="stat-value">${money.format(absOver)}</span></div>
+  `;
+}
+
+function uniqueValues(key) {
+  return [...new Set(state.data.variaciones.map((r) => r[key]))].sort((a, b) =>
+    String(a).localeCompare(String(b), "es"),
+  );
+}
+
+function renderChart(rows) {
+  const top = [...rows]
+    .sort((a, b) => Math.abs(b.variacionAbs) - Math.abs(a.variacionAbs))
+    .slice(0, 8);
+  const max = Math.max(...top.map((r) => Math.abs(r.variacionAbs)), 1);
+  return `
+    <div class="chart" aria-label="Top variaciones absolutas">
+      ${top
+        .map((r) => {
+          const width = Math.max(6, (Math.abs(r.variacionAbs) / max) * 100);
+          const neg = r.variacionAbs < 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-label" title="${escapeHtml(r.categoria)} / ${escapeHtml(r.centroCosto)}">${escapeHtml(r.categoria)}</div>
+              <div class="bar-track"><div class="bar-fill ${neg ? "is-neg" : ""}" style="width:${width}%"></div></div>
+              <div class="bar-value">${money.format(r.variacionAbs)} · ${pct.format(r.variacionPct)}</div>
+            </div>`;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function renderVariaciones() {
+  const rows = filteredRows();
+  const centros = uniqueValues("centroCosto");
+  const prioridades = uniqueValues("prioridad");
+  const estados = uniqueValues("estado");
+
+  els.views.variaciones.innerHTML = `
+    <div class="panel">
+      <h2>Variaciones ${state.data.variaciones[0]?.periodo || ""}</h2>
+      <p class="lede">Filtra, ordena y abre cada fila. No inventes causa cuando falte evidencia o dueño.</p>
+      <div class="toolbar">
+        <div class="field"><label for="q">Buscar</label><input id="q" type="search" placeholder="Categoría, dueño, evidencia…" value="${escapeHtml(state.filters.q)}" /></div>
+        <div class="field"><label for="prioridad">Prioridad</label>
+          <select id="prioridad">
+            <option value="TODAS">Todas</option>
+            ${prioridades.map((p) => `<option value="${escapeHtml(p)}" ${state.filters.prioridad === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label for="estado">Estado</label>
+          <select id="estado">
+            <option value="TODOS">Todos</option>
+            ${estados.map((p) => `<option value="${escapeHtml(p)}" ${state.filters.estado === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label for="centro">Centro de costo</label>
+          <select id="centro">
+            <option value="TODOS">Todos</option>
+            ${centros.map((p) => `<option value="${escapeHtml(p)}" ${state.filters.centro === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      ${renderChart(rows)}
+      <p class="muted">${rows.length} fila(s) visibles</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              ${[
+                ["categoria", "Categoría"],
+                ["centroCosto", "Centro"],
+                ["presupuesto", "Presupuesto"],
+                ["real", "Real"],
+                ["variacionAbs", "Var. abs."],
+                ["variacionPct", "Var. %"],
+                ["prioridad", "Prioridad"],
+                ["estado", "Estado"],
+                ["dueno", "Dueño"],
+              ]
+                .map(
+                  ([key, label]) =>
+                    `<th data-sort="${key}">${label}${state.filters.sortKey === key ? (state.filters.sortDir === "asc" ? " ↑" : " ↓") : ""}</th>`,
+                )
+                .join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (r) => `
+              <tr data-id="${r.id}" class="${state.selectedId === r.id ? "is-selected" : ""}">
+                <td>${escapeHtml(r.categoria)}</td>
+                <td>${escapeHtml(r.centroCosto)}</td>
+                <td class="num">${money.format(r.presupuesto)}</td>
+                <td class="num">${money.format(r.real)}</td>
+                <td class="num">${money.format(r.variacionAbs)}</td>
+                <td class="num">${pct.format(r.variacionPct)}</td>
+                <td>${badge(r.prioridad)}</td>
+                <td>${escapeHtml(r.estado)}</td>
+                <td>${escapeHtml(r.dueno)}</td>
+              </tr>`,
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  els.views.variaciones.querySelector("#q").addEventListener("input", (e) => {
+    state.filters.q = e.target.value;
+    renderVariaciones();
+  });
+  ["prioridad", "estado", "centro"].forEach((id) => {
+    els.views.variaciones.querySelector(`#${id}`).addEventListener("change", (e) => {
+      state.filters[id] = e.target.value;
+      renderVariaciones();
+    });
+  });
+  els.views.variaciones.querySelectorAll("th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (state.filters.sortKey === key) {
+        state.filters.sortDir = state.filters.sortDir === "asc" ? "desc" : "asc";
+      } else {
+        state.filters.sortKey = key;
+        state.filters.sortDir = key === "categoria" || key === "centroCosto" ? "asc" : "desc";
+      }
+      renderVariaciones();
+    });
+  });
+  els.views.variaciones.querySelectorAll("tbody tr").forEach((tr) => {
+    tr.addEventListener("click", () => openDetail(Number(tr.dataset.id)));
+  });
+}
+
+function openDetail(id) {
+  const row = state.data.variaciones.find((r) => r.id === id);
+  if (!row) return;
+  state.selectedId = id;
+  const { calidad, reasons } = classifyReasons(row);
+  els.dialogTitle.textContent = `${row.categoria} · ${row.centroCosto}`;
+  els.dialogContent.innerHTML = `
+    <div class="detail-grid">
+      <div class="kv"><dt>Periodo</dt><dd>${escapeHtml(row.periodo)}</dd></div>
+      <div class="kv"><dt>Prioridad</dt><dd>${badge(row.prioridad)}</dd></div>
+      <div class="kv"><dt>Presupuesto</dt><dd class="num">${money.format(row.presupuesto)}</dd></div>
+      <div class="kv"><dt>Real</dt><dd class="num">${money.format(row.real)}</dd></div>
+      <div class="kv"><dt>Variación abs.</dt><dd class="num">${money.format(row.variacionAbs)}</dd></div>
+      <div class="kv"><dt>Variación %</dt><dd class="num">${pct.format(row.variacionPct)}</dd></div>
+      <div class="kv"><dt>Evidencia</dt><dd>${escapeHtml(row.evidencia)}</dd></div>
+      <div class="kv"><dt>Dueño</dt><dd>${escapeHtml(row.dueno)}</dd></div>
+      <div class="kv"><dt>Estado</dt><dd>${escapeHtml(row.estado)}</dd></div>
+      <div class="kv"><dt>Calidad sugerida</dt><dd>${badge(calidad)}</dd></div>
+    </div>
+    <div class="kv" style="margin-top:0.85rem"><dt>Observación</dt><dd>${escapeHtml(row.observacion)}</dd></div>
+    <div class="reason-box">
+      <strong>Lectura controlada</strong>
+      <ul>${reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+    </div>
+  `;
+  els.dialog.showModal();
+  renderActiveView();
+}
+
+function renderClasificar() {
+  const rows = [...state.data.variaciones].sort(
+    (a, b) => Math.abs(b.variacionAbs) - Math.abs(a.variacionAbs),
+  );
+  const selected =
+    rows.find((r) => r.id === state.selectedId) || rows[0];
+  state.selectedId = selected.id;
+  const { calidad, reasons } = classifyReasons(selected);
+
+  els.views.clasificar.innerHTML = `
+    <div class="split">
+      <div class="panel">
+        <h2>Taller 2 · Clasificar filas</h2>
+        <p class="lede">USABLE, PENDIENTE o ESCALAR según dueño, evidencia y estado.</p>
+        <div class="list">
+          ${rows
+            .map((r) => {
+              const c = classifyReasons(r).calidad;
+              return `
+              <button type="button" class="list-item ${r.id === selected.id ? "is-active" : ""}" data-id="${r.id}">
+                <h3>${escapeHtml(r.categoria)} <span class="muted">· ${escapeHtml(r.centroCosto)}</span></h3>
+                <p>${money.format(r.variacionAbs)} · ${pct.format(r.variacionPct)} · ${badge(c)}</p>
+              </button>`;
+            })
+            .join("")}
+        </div>
+      </div>
+      <div class="panel">
+        <h2>${escapeHtml(selected.categoria)}</h2>
+        <p class="lede">${escapeHtml(selected.centroCosto)} · ${escapeHtml(selected.periodo)}</p>
+        <div class="detail-grid">
+          <div class="kv"><dt>Dueño</dt><dd>${escapeHtml(selected.dueno)}</dd></div>
+          <div class="kv"><dt>Estado</dt><dd>${escapeHtml(selected.estado)}</dd></div>
+          <div class="kv"><dt>Evidencia</dt><dd>${escapeHtml(selected.evidencia)}</dd></div>
+          <div class="kv"><dt>Observación</dt><dd>${escapeHtml(selected.observacion)}</dd></div>
+        </div>
+        <div class="reason-box">
+          <div>Clasificación: ${badge(calidad)}</div>
+          <ul>${reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+          <p class="muted" style="margin:0.7rem 0 0">Regla: no inferir causa, dueño ni evidencia cuando el dato no existe.</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  els.views.clasificar.querySelectorAll(".list-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedId = Number(btn.dataset.id);
+      renderClasificar();
+    });
+  });
+}
+
+function candidateExceptions() {
+  const { umbrales } = state.data;
+  return state.data.variaciones
+    .filter((r) => {
+      const abs = Math.abs(r.variacionAbs);
+      const p = Math.abs(r.variacionPct);
+      return (
+        abs >= umbrales.altaImporte ||
+        p >= umbrales.altaPct ||
+        r.prioridad === "CRÍTICA" ||
+        r.prioridad === "ALTA"
+      );
+    })
+    .sort((a, b) => Math.abs(b.variacionAbs) - Math.abs(a.variacionAbs));
+}
+
+function renderExcepciones() {
+  const candidates = candidateExceptions();
+  const picks = [...state.excepcionesPicks]
+    .map((id) => state.data.variaciones.find((r) => r.id === id))
+    .filter(Boolean);
+
+  els.views.excepciones.innerHTML = `
+    <div class="panel">
+      <h2>Taller 3 · Excepciones</h2>
+      <p class="lede">Prioriza CRÍTICA si ≥ $100,000 o ≥ 25%; ALTA si ≥ $50,000 o ≥ 10%. Elige hasta 5 y documenta evidencia, pregunta, dueño y acción.</p>
+      <div class="check-grid">
+        ${candidates
+          .map((r) => {
+            const checked = state.excepcionesPicks.has(r.id);
+            const disabled = !checked && state.excepcionesPicks.size >= 5;
+            return `
+              <label class="check-item">
+                <input type="checkbox" data-id="${r.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
+                <div>
+                  <strong>${escapeHtml(r.categoria)} / ${escapeHtml(r.centroCosto)}</strong>
+                  <div class="muted">${money.format(r.variacionAbs)} · ${pct.format(r.variacionPct)} · ${badge(r.prioridad)}</div>
+                  <div style="margin-top:0.35rem">Evidencia: ${escapeHtml(r.evidencia)}</div>
+                  <div>Dueño: ${escapeHtml(r.dueno)} · Estado: ${escapeHtml(r.estado)}</div>
+                  <div class="muted">Pregunta abierta sugerida: ¿qué falta validar antes de afirmar una causa?</div>
+                </div>
+              </label>`;
+          })
+          .join("")}
+      </div>
+      <div class="reveal-panel">
+        <p><strong>Seleccionadas:</strong> ${picks.length} / 5</p>
+        <div class="hero-actions">
+          <button type="button" class="btn ghost" id="clearPicks">Limpiar selección</button>
+          <button type="button" class="btn primary" id="toggleSolucion">${state.solucionRevelada ? "Ocultar solución esperada" : "Revelar solución esperada"}</button>
+        </div>
+        ${
+          state.solucionRevelada
+            ? `<div class="table-wrap" style="margin-top:1rem">
+                <table>
+                  <thead><tr><th>Excepción</th><th>Var. abs.</th><th>Var. %</th><th>Prioridad</th><th>Hallazgo</th><th>Pregunta</th><th>Acción</th><th>Criterio</th></tr></thead>
+                  <tbody>
+                    ${state.data.solucionEsperada
+                      .map(
+                        (s) => `<tr>
+                          <td>${escapeHtml(s.excepcion)}</td>
+                          <td class="num">${money.format(s.variacionAbs)}</td>
+                          <td class="num">${pct.format(s.variacionPct)}</td>
+                          <td>${badge(s.prioridad)}</td>
+                          <td>${escapeHtml(s.hallazgo)}</td>
+                          <td>${escapeHtml(s.pregunta)}</td>
+                          <td>${escapeHtml(s.accion)}</td>
+                          <td>${escapeHtml(s.criterio)}</td>
+                        </tr>`,
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+              <p class="muted" style="margin-top:0.75rem">Consulta la solución sólo después de revisión de pares.</p>`
+            : `<p class="muted" style="margin-top:0.75rem">La pestaña Solucion_esperada permanece oculta hasta que la reveles.</p>`
+        }
+      </div>
+    </div>
+  `;
+
+  els.views.excepciones.querySelectorAll("input[type=checkbox]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const id = Number(input.dataset.id);
+      if (input.checked) state.excepcionesPicks.add(id);
+      else state.excepcionesPicks.delete(id);
+      renderExcepciones();
+    });
+  });
+  els.views.excepciones.querySelector("#clearPicks").addEventListener("click", () => {
+    state.excepcionesPicks.clear();
+    renderExcepciones();
+  });
+  els.views.excepciones.querySelector("#toggleSolucion").addEventListener("click", () => {
+    state.solucionRevelada = !state.solucionRevelada;
+    renderExcepciones();
+  });
+}
+
+function renderCatalogos() {
+  els.views.catalogos.innerHTML = `
+    <div class="panel">
+      <h2>Catálogos y umbrales</h2>
+      <p class="lede">Reglas del workbook para priorizar y clasificar calidad de dato.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Catálogo</th><th>Valor</th><th>Uso</th><th>Regla</th></tr></thead>
+          <tbody>
+            ${state.data.catalogos
+              .map((c) => {
+                let valor = c.valor;
+                if (typeof valor === "number") {
+                  valor =
+                    c.catalogo.toLowerCase().includes("porcentaje") || valor <= 1
+                      ? pct.format(valor)
+                      : money.format(valor);
+                }
+                return `<tr>
+                  <td>${escapeHtml(c.catalogo)}</td>
+                  <td>${escapeHtml(valor)}</td>
+                  <td>${escapeHtml(c.uso)}</td>
+                  <td>${escapeHtml(c.regla)}</td>
+                </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderInstrucciones() {
+  els.views.instrucciones.innerHTML = `
+    <div class="panel">
+      <h2>Instrucciones del taller</h2>
+      <p class="lede">${escapeHtml(state.data.meta.subtitle)}</p>
+      <div class="list">
+        ${state.data.instrucciones
+          .map(
+            (item) => `
+          <div class="list-item" style="cursor:default">
+            <h3>${escapeHtml(item.label)}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </div>`,
+          )
+          .join("")}
+      </div>
+      <div class="hero-actions" style="margin-top:1rem">
+        <a class="btn ghost" href="${escapeHtml(state.data.meta.sheetUrl)}" target="_blank" rel="noreferrer">Abrir Google Sheet</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderActiveView() {
+  if (state.view === "variaciones") renderVariaciones();
+  if (state.view === "clasificar") renderClasificar();
+  if (state.view === "excepciones") renderExcepciones();
+  if (state.view === "catalogos") renderCatalogos();
+  if (state.view === "instrucciones") renderInstrucciones();
+}
+
+function bindGlobal() {
+  els.tabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    setView(btn.dataset.view);
+  });
+  document.querySelectorAll("[data-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.jump));
+  });
+}
+
+async function boot() {
+  state.data = window.__WORKBOOK__;
+  els.footerAviso.textContent = state.data.meta.aviso;
+  renderHeroStats();
+  bindGlobal();
+  setView("variaciones");
+}
+
+boot().catch((err) => {
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `<p style="position:relative;z-index:2;padding:2rem;color:#9b2c2c">Error: ${escapeHtml(err.message)}</p>`,
+  );
+});
+
+</script>
+  </body>
+</html>
