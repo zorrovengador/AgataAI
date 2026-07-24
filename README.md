@@ -12,7 +12,12 @@ Web app interactiva basada en la hoja de cálculo
 
 Los datos son simulados (no productivos). Odoo sigue siendo la fuente de verdad.
 
-## Cómo correr
+## Ver sin instalar nada
+
+Abre **`dashboard.html`** con doble clic en cualquier navegador. Es un archivo
+único con datos, estilos y lógica embebidos; no necesita servidor ni Node.
+
+## Cómo correr (modo desarrollo)
 
 ```bash
 npm install
