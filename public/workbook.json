@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "title": "Finanzas Denker",
+    "subtitle": "Antigravity 2.0 — Datos de prueba",
+    "source": "03 — Datos de prueba y casos de taller — Finanzas Denker.xlsx",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1JTIm-SqqxzPjIB3Yjg-LviGb5VFR0nZt/edit?usp=sharing",
+    "aviso": "Los datos son ficticios y sólo se usan para aprendizaje. Odoo es la fuente de verdad."
+  },
+  "instrucciones": [
+    {
+      "label": "Propósito",
+      "text": "Practicar análisis de variaciones y automatización controlada con datos 100% simulados."
+    },
+    {
+      "label": "Regla 1",
+      "text": "No inferir causa, dueño ni evidencia cuando el dato no existe."
+    },
+    {
+      "label": "Regla 2",
+      "text": "Odoo es fuente de verdad; este workbook no representa información productiva."
+    },
+    {
+      "label": "Taller 1",
+      "text": "Redacta una especificación usando objetivo, insumo, reglas, salida y escalamiento."
+    },
+    {
+      "label": "Taller 2",
+      "text": "Clasifica filas como USABLE, PENDIENTE o ESCALAR según dueño, evidencia y estado."
+    },
+    {
+      "label": "Taller 3",
+      "text": "Prioriza CRÍTICA si ≥ $100,000 o ≥ 25%; ALTA si ≥ $50,000 o ≥ 10%."
+    },
+    {
+      "label": "Taller 3",
+      "text": "Entrega 5 excepciones con evidencia, pregunta abierta, dueño y siguiente acción."
+    },
+    {
+      "label": "Taller 4",
+      "text": "Diseña un loop con límite, revisor, evidencia y condición de paro."
+    },
+    {
+      "label": "Campos deliberadamente incompletos",
+      "text": "Sin dueño, Sin evidencia y comprobantes parciales."
+    },
+    {
+      "label": "Uso de Solucion_esperada",
+      "text": "Consultar sólo después de revisión de pares."
+    },
+    {
+      "label": "Aviso",
+      "text": "Los datos son ficticios y sólo se usan para aprendizaje."
+    }
+  ],
+  "catalogos": [
+    {
+      "catalogo": "Umbral de importe",
+      "valor": "50000.0",
+      "uso": "Prioridad ALTA",
+      "regla": "Importe absoluto ≥ $50,000"
+    },
+    {
+      "catalogo": "Umbral de porcentaje",
+      "valor": "0.1",
+      "uso": "Prioridad ALTA",
+      "regla": "Variación absoluta ≥ 10%"
+    },
+    {
+      "catalogo": "Umbral crítico importe",
+      "valor": "100000.0",
+      "uso": "Prioridad CRÍTICA",
+      "regla": "Importe absoluto ≥ $100,000"
+    },
+    {
+      "catalogo": "Umbral crítico porcentaje",
+      "valor": "0.25",
+      "uso": "Prioridad CRÍTICA",
+      "regla": "Variación absoluta ≥ 25%"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "Cerrado",
+      "uso": "Dato completo",
+      "regla": "Puede entrar a revisión humana"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "En revisión",
+      "uso": "Requiere confirmación",
+      "regla": "No concluir causa sin evidencia"
+    },
+    {
+      "catalogo": "Estado",
+      "valor": "Pendiente",
+      "uso": "Requiere escalamiento",
+      "regla": "No avanzar a decisión"
+    },
+    {
+      "catalogo": "Dueño",
+      "valor": "Sin dueño",
+      "uso": "Excepción de control",
+      "regla": "Escalar al responsable del proceso"
+    },
+    {
+      "catalogo": "Evidencia",
+      "valor": "Sin evidencia",
+      "uso": "Excepción de trazabilidad",
+      "regla": "Marcar pendiente"
+    },
+    {
+      "catalogo": "Salida",
+      "valor": "USABLE",
+      "uso": "Clasificación de calidad",
+      "regla": "Campos completos y regla satisfecha"
+    },
+    {
+      "catalogo": "Salida",
+      "valor": "ESCALAR",
+      "uso": "Clasificación de calidad",
+      "regla": "Falta dueño, evidencia o autorización"
+    }
+  ],
+  "umbrales": {
+    "altaImporte": 50000,
+    "altaPct": 0.1,
+    "criticaImporte": 100000,
+    "criticaPct": 0.25
+  },
+  "solucionEsperada": [
+    {
+      "excepcion": "Mantenimiento / Operaciones",
+      "variacionAbs": 124000.0,
+      "variacionPct": 0.496,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Desviación material; evidencia adjunta incompleta.",
+      "pregunta": "¿Factura y servicio corresponden al periodo?",
+      "accion": "Solicitar soporte y confirmar periodo.",
+      "criterio": "No afirmar causa."
+    },
+    {
+      "excepcion": "Viajes / Comercial",
+      "variacionAbs": 52000.0,
+      "variacionPct": 0.4333,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Variación material con dueño faltante.",
+      "pregunta": "¿Quién valida la bitácora parcial?",
+      "accion": "Escalar asignación de dueño.",
+      "criterio": "No asignar dueño ficticio."
+    },
+    {
+      "excepcion": "Licencias / TI",
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2571,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Renovación anticipada debe validarse.",
+      "pregunta": "¿La renovación fue autorizada?",
+      "accion": "Revisar contrato y autorización.",
+      "criterio": "Separar hecho de hipótesis."
+    },
+    {
+      "excepcion": "Honorarios / Administración",
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.375,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Evidencia deliberadamente faltante.",
+      "pregunta": "¿Qué servicio soporta el gasto?",
+      "accion": "Solicitar evidencia; mantener pendiente.",
+      "criterio": "No cerrar el caso."
+    },
+    {
+      "excepcion": "Fletes / Logística",
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2769,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Volumen reportado requiere confirmación.",
+      "pregunta": "¿Aumentó volumen, tarifa o ambos?",
+      "accion": "Confirmar reporte de rutas.",
+      "criterio": "No seleccionar una causa sin prueba."
+    },
+    {
+      "excepcion": "Consultoría / Dirección",
+      "variacionAbs": 155000.0,
+      "variacionPct": 0.2583,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Entregable pendiente de aceptación.",
+      "pregunta": "¿Existe aceptación del entregable?",
+      "accion": "Escalar a dueño y revisor.",
+      "criterio": "No aprobar gasto."
+    },
+    {
+      "excepcion": "Representación / Dirección",
+      "variacionAbs": 21000.0,
+      "variacionPct": 0.2471,
+      "prioridad": "ALTA",
+      "hallazgo": "Comprobantes parciales y dueño faltante.",
+      "pregunta": "¿Qué evidencia falta y quién responde?",
+      "accion": "Escalar ambos faltantes.",
+      "criterio": "Prioridad alta por porcentaje."
+    },
+    {
+      "excepcion": "Reclutamiento / RH",
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.3,
+      "prioridad": "CRÍTICA",
+      "hallazgo": "Contrataciones extraordinarias requieren soporte.",
+      "pregunta": "¿Las vacantes tienen autorización?",
+      "accion": "Verificar reporte y autorización.",
+      "criterio": "Trazar a evidencia."
+    }
+  ],
+  "variaciones": [
+    {
+      "id": 1,
+      "periodo": "2026-06",
+      "centroCosto": "CC-110 Operaciones",
+      "categoria": "Mantenimiento",
+      "presupuesto": 250000.0,
+      "real": 374000.0,
+      "variacionAbs": 124000.0,
+      "variacionPct": 0.496,
+      "evidencia": "Factura proveedor pendiente",
+      "dueno": "María Torres",
+      "estado": "En revisión",
+      "observacion": "Sin evidencia adjunta",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 2,
+      "periodo": "2026-06",
+      "centroCosto": "CC-110 Operaciones",
+      "categoria": "Servicios externos",
+      "presupuesto": 180000.0,
+      "real": 198000.0,
+      "variacionAbs": 18000.0,
+      "variacionPct": 0.1,
+      "evidencia": "Orden de servicio OS-881",
+      "dueno": "Jorge Ramírez",
+      "estado": "Cerrado",
+      "observacion": "Incremento documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 3,
+      "periodo": "2026-06",
+      "centroCosto": "CC-210 Comercial",
+      "categoria": "Viajes",
+      "presupuesto": 120000.0,
+      "real": 172000.0,
+      "variacionAbs": 52000.0,
+      "variacionPct": 0.4333333333,
+      "evidencia": "Bitácora de viaje parcial",
+      "dueno": "Sin dueño",
+      "estado": "Pendiente",
+      "observacion": "Dueño deliberadamente faltante",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "ESCALAR"
+    },
+    {
+      "id": 4,
+      "periodo": "2026-06",
+      "centroCosto": "CC-210 Comercial",
+      "categoria": "Marketing",
+      "presupuesto": 310000.0,
+      "real": 245000.0,
+      "variacionAbs": -65000.0,
+      "variacionPct": -0.2096774194,
+      "evidencia": "Campaña MKT-23",
+      "dueno": "Laura Núñez",
+      "estado": "Cerrado",
+      "observacion": "Subejercicio documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 5,
+      "periodo": "2026-06",
+      "centroCosto": "CC-310 TI",
+      "categoria": "Licencias",
+      "presupuesto": 420000.0,
+      "real": 528000.0,
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2571428571,
+      "evidencia": "Contrato anual TI-09",
+      "dueno": "Carlos Vega",
+      "estado": "En revisión",
+      "observacion": "Renovación anticipada por validar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 6,
+      "periodo": "2026-06",
+      "centroCosto": "CC-310 TI",
+      "categoria": "Infraestructura",
+      "presupuesto": 275000.0,
+      "real": 269000.0,
+      "variacionAbs": -6000.0,
+      "variacionPct": -0.02181818182,
+      "evidencia": "Ticket INC-449",
+      "dueno": "Carlos Vega",
+      "estado": "Cerrado",
+      "observacion": "Dentro de tolerancia",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 7,
+      "periodo": "2026-06",
+      "centroCosto": "CC-410 Administración",
+      "categoria": "Honorarios",
+      "presupuesto": 160000.0,
+      "real": 220000.0,
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.375,
+      "evidencia": "Sin evidencia",
+      "dueno": "Ana López",
+      "estado": "Pendiente",
+      "observacion": "Evidencia deliberadamente faltante",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 8,
+      "periodo": "2026-06",
+      "centroCosto": "CC-410 Administración",
+      "categoria": "Renta",
+      "presupuesto": 540000.0,
+      "real": 540000.0,
+      "variacionAbs": 0.0,
+      "variacionPct": 0.0,
+      "evidencia": "Contrato AR-11",
+      "dueno": "Ana López",
+      "estado": "Cerrado",
+      "observacion": "Sin variación",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 9,
+      "periodo": "2026-06",
+      "centroCosto": "CC-510 Logística",
+      "categoria": "Fletes",
+      "presupuesto": 390000.0,
+      "real": 498000.0,
+      "variacionAbs": 108000.0,
+      "variacionPct": 0.2769230769,
+      "evidencia": "Reporte rutas junio",
+      "dueno": "Pedro Silva",
+      "estado": "En revisión",
+      "observacion": "Volumen por confirmar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 10,
+      "periodo": "2026-06",
+      "centroCosto": "CC-510 Logística",
+      "categoria": "Combustible",
+      "presupuesto": 230000.0,
+      "real": 292000.0,
+      "variacionAbs": 62000.0,
+      "variacionPct": 0.2695652174,
+      "evidencia": "Bitácora flota",
+      "dueno": "Pedro Silva",
+      "estado": "Cerrado",
+      "observacion": "Ajuste por tarifa documentado",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 11,
+      "periodo": "2026-06",
+      "centroCosto": "CC-610 Calidad",
+      "categoria": "Reprocesos",
+      "presupuesto": 90000.0,
+      "real": 135000.0,
+      "variacionAbs": 45000.0,
+      "variacionPct": 0.5,
+      "evidencia": "Reporte NCR-08",
+      "dueno": "Sofía Herrera",
+      "estado": "En revisión",
+      "observacion": "Reincidencia a investigar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 12,
+      "periodo": "2026-06",
+      "centroCosto": "CC-610 Calidad",
+      "categoria": "Capacitación",
+      "presupuesto": 150000.0,
+      "real": 117000.0,
+      "variacionAbs": -33000.0,
+      "variacionPct": -0.22,
+      "evidencia": "Lista asistencia",
+      "dueno": "Sofía Herrera",
+      "estado": "Cerrado",
+      "observacion": "Subejercicio documentado",
+      "prioridad": "ALTA",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 13,
+      "periodo": "2026-06",
+      "centroCosto": "CC-710 Dirección",
+      "categoria": "Consultoría",
+      "presupuesto": 600000.0,
+      "real": 755000.0,
+      "variacionAbs": 155000.0,
+      "variacionPct": 0.2583333333,
+      "evidencia": "Contrato C-2026-14",
+      "dueno": "Miguel Reyes",
+      "estado": "Pendiente",
+      "observacion": "Entregable pendiente de aceptación",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 14,
+      "periodo": "2026-06",
+      "centroCosto": "CC-710 Dirección",
+      "categoria": "Representación",
+      "presupuesto": 85000.0,
+      "real": 106000.0,
+      "variacionAbs": 21000.0,
+      "variacionPct": 0.2470588235,
+      "evidencia": "Comprobantes parciales",
+      "dueno": "Sin dueño",
+      "estado": "Pendiente",
+      "observacion": "Escalar: dueño faltante",
+      "prioridad": "ALTA",
+      "calidadSugerida": "ESCALAR"
+    },
+    {
+      "id": 15,
+      "periodo": "2026-06",
+      "centroCosto": "CC-810 Recursos Humanos",
+      "categoria": "Reclutamiento",
+      "presupuesto": 200000.0,
+      "real": 260000.0,
+      "variacionAbs": 60000.0,
+      "variacionPct": 0.3,
+      "evidencia": "Reporte vacantes",
+      "dueno": "Elena Cruz",
+      "estado": "En revisión",
+      "observacion": "Contrataciones extraordinarias",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 16,
+      "periodo": "2026-06",
+      "centroCosto": "CC-810 Recursos Humanos",
+      "categoria": "Nómina",
+      "presupuesto": 1200000.0,
+      "real": 1224000.0,
+      "variacionAbs": 24000.0,
+      "variacionPct": 0.02,
+      "evidencia": "Prenómina junio",
+      "dueno": "Elena Cruz",
+      "estado": "Cerrado",
+      "observacion": "Diferencia dentro de 2%",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    },
+    {
+      "id": 17,
+      "periodo": "2026-06",
+      "centroCosto": "CC-910 Finanzas",
+      "categoria": "Comisiones bancarias",
+      "presupuesto": 70000.0,
+      "real": 98000.0,
+      "variacionAbs": 28000.0,
+      "variacionPct": 0.4,
+      "evidencia": "Estado de cuenta",
+      "dueno": "Daniel Ortiz",
+      "estado": "En revisión",
+      "observacion": "Comisión extraordinaria por validar",
+      "prioridad": "CRÍTICA",
+      "calidadSugerida": "PENDIENTE"
+    },
+    {
+      "id": 18,
+      "periodo": "2026-06",
+      "centroCosto": "CC-910 Finanzas",
+      "categoria": "Auditoría",
+      "presupuesto": 350000.0,
+      "real": 350000.0,
+      "variacionAbs": 0.0,
+      "variacionPct": 0.0,
+      "evidencia": "Contrato AUD-02",
+      "dueno": "Daniel Ortiz",
+      "estado": "Cerrado",
+      "observacion": "Sin variación",
+      "prioridad": "SEGUIMIENTO",
+      "calidadSugerida": "USABLE"
+    }
+  ]
+}

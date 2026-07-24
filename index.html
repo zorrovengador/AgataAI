@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finanzas Denker — Antigravity 2.0</title>
+    <meta
+      name="description"
+      content="Explorador interactivo de variaciones presupuestales para el taller Antigravity 2.0 de Finanzas Denker."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="brand">Finanzas Denker</p>
+        <p class="brand-sub">Antigravity 2.0 · datos de prueba</p>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Secciones">
+        <button class="tab is-active" data-view="variaciones">Variaciones</button>
+        <button class="tab" data-view="clasificar">Clasificar</button>
+        <button class="tab" data-view="excepciones">Excepciones</button>
+        <button class="tab" data-view="catalogos">Catálogos</button>
+        <button class="tab" data-view="instrucciones">Instrucciones</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <h1>Análisis de variaciones con control</h1>
+          <p>
+            Explora presupuesto vs. real, clasifica calidad de dato y arma
+            excepciones sin inventar causa, dueño ni evidencia.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" data-jump="variaciones">Abrir variaciones</button>
+            <a
+              class="btn ghost"
+              href="https://docs.google.com/spreadsheets/d/1JTIm-SqqxzPjIB3Yjg-LviGb5VFR0nZt/edit?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              >Ver hoja de cálculo</a
+            >
+          </div>
+        </div>
+        <aside class="hero-panel" id="heroStats" aria-live="polite"></aside>
+      </section>
+
+      <section class="view is-active" id="view-variaciones" hidden></section>
+      <section class="view" id="view-clasificar" hidden></section>
+      <section class="view" id="view-excepciones" hidden></section>
+      <section class="view" id="view-catalogos" hidden></section>
+      <section class="view" id="view-instrucciones" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footerAviso"></p>
+    </footer>
+
+    <dialog id="detailDialog">
+      <form method="dialog" class="dialog-body">
+        <header>
+          <h2 id="dialogTitle">Detalle</h2>
+          <button value="close" class="icon-btn" aria-label="Cerrar">×</button>
+        </header>
+        <div id="dialogContent"></div>
+        <menu>
+          <button class="btn ghost" value="close">Cerrar</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
